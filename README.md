@@ -1,23 +1,8 @@
-# Git for AI Conversations (1단계)
+# AI Conversation Tree
 
-AI 대화를 트리 구조로 관리하는 웹 애플리케이션의 백엔드 1단계 구현입니다.
+AI와의 대화 내용을 트리(Tree) 구조로 시각화하고 관리하는 풀스택 웹 애플리케이션입니다.
 
-## 실행 방법
+이 애플리케이션을 통해 사용자는 다양한 대화 경로를 탐색하고, 이전 시점으로 돌아가 새로운 질문을 던지는 등 여러 갈래로 뻗어 나가는 대화를 직관적으로 관리할 수 있습니다.
 
-1. 패키지 설치
-```
-pip install -r requirements.txt
-```
-
-2. 서버 실행
-```
-uvicorn app.main:app --reload
-```
-
-## 주요 엔드포인트
-- POST `/conversation`: 새 대화 트리 생성
-- POST `/message`: 메시지 추가
-- GET `/conversation/{tree_id}`: 트리 전체 조회
-- GET `/history/{tree_id}/{node_id}`: 특정 노드까지의 히스토리 조회 
-
-
+- **Backend**: Python, FastAPI
+- **Frontend**: JavaScript, React
