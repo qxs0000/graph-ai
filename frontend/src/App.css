@@ -1,0 +1,135 @@
+/* App.css */
+
+/* --- 전체 앱 레이아웃 --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f7f8fa;
+}
+
+.main-content {
+  flex-grow: 1;
+  position: relative; /* ConversationTree가 이 안에서 위치를 잡도록 */
+  display: flex; /* WelcomeScreen을 중앙 정렬하기 위함 */
+  flex-direction: column;
+}
+
+/* --- 헤더 --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: white;
+  border-bottom: 1px solid #e8eaf0;
+  flex-shrink: 0; /* 헤더 높이가 줄어들지 않도록 */
+  z-index: 100;
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.new-tree-button {
+  background-color: #eef2f7;
+  color: #3b82f6;
+}
+
+.new-tree-button:hover {
+  background-color: #e2e8f0;
+}
+
+/* --- 설정 팝업 --- */
+.popover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 1000;
+}
+
+.settings-popover {
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e8eaf0;
+  padding: 16px;
+  z-index: 1001;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.popover-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.popover-section label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+/* --- 환영 화면 --- */
+.welcome-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.welcome-box {
+  background-color: white;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(45, 55, 72, 0.08);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.welcome-box h2 {
+  font-size: 28px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1a202c;
+}
+
+.welcome-box p {
+  font-size: 16px;
+  color: #718096;
+  margin-bottom: 24px;
+  }
+
+.start-form {
+  display: flex;
+  gap: 10px;
+}
+
+.start-form input {
+  flex-grow: 1;
+  text-align: center;
+} 

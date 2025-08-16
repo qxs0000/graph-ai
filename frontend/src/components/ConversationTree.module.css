@@ -1,0 +1,414 @@
+.treeContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* --- 애니메이션 클래스 --- */
+.layoutAnimation .react-flow__node {
+  transition: transform 500ms ease-in-out;
+}
+
+/* --- 노드 스타일 (Clean & Modern) --- */
+.customNode {
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(45, 55, 72, 0.08);
+  color: #2d3748;
+  padding: 18px 26px;
+  min-width: 130px;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  font-weight: 500;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: all 0.2s ease-in-out;
+  text-align: center;
+  position: relative;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.customNode:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px rgba(45, 55, 72, 0.12);
+}
+
+.userNode {
+  border-left: 4px solid #3b82f6;
+  padding-left: 24px;
+}
+
+.assistantNode {
+  border-left: 4px solid #9ca3af;
+  padding-left: 24px;
+}
+
+.modelLabel {
+  display: block;
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 6px;
+  text-align: left;
+  width: 100%;
+  word-break: break-all;
+}
+
+.modelLabelEmpty {
+  display: block;
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 6px;
+  text-align: left;
+  width: 100%;
+  word-break: break-all;
+}
+
+
+/* --- 입력창 스타일 (하단 고정 바 형태로 변경) --- */
+.inputBarWrapper {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 750px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parentNodeInfo {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #4a5568;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  border: 1px solid #e8eaf0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 6px 30px rgba(100, 116, 139, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalTitle { display: none; }
+
+.modalInput {
+  flex-grow: 1;
+  background: transparent;
+  color: #1a202c;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 10px;
+  resize: none;
+  height: 48px;
+  line-height: 24px;
+  padding-top: 12px;
+}
+
+.modalInput::placeholder {
+  color: #a0aec0;
+}
+
+.modalButtonRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  width: auto;
+}
+
+.iconButton {
+  background-color: #f7f8fa;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.iconButton:hover {
+  background-color: #eef2f7;
+  border-color: #d1d8e0;
+}
+
+.primaryButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.primaryButton:hover {
+  background: #1d4ed8;
+}
+.primaryButton:disabled {
+  background: #a3bffa;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+/* --- 컨텍스트 메뉴 스타일 --- */
+.contextMenu {
+  position: fixed;
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(45, 55, 72, 0.1);
+  padding: 18px;
+  z-index: 20;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.contextMenuTitle {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+.contextMenuInput {
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: 1.5px solid #dde2e9;
+  font-size: 15px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.contextMenuInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.contextMenuButtonRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.contextMenuPrimaryButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.contextMenuPrimaryButton:disabled {
+  background: #a3bffa;
+  cursor: not-allowed;
+}
+.contextMenuSecondaryButton {
+  background: #f7f8fa;
+  color: #333;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+}
+.contextMenuSecondaryButton:hover {
+  background: #eef2f7;
+}
+
+.contextMenuSubtitle {
+  font-size: 14px;
+  color: #718096;
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+.contextMenuButtonGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.contextMenuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #f7f8fa;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.contextMenuButton:hover {
+  background-color: #eef2f7;
+}
+
+.contextMenuButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contextMenuButton span {
+  font-size: 18px;
+}
+
+.contextMenuCloseButton {
+  margin-top: 14px;
+  width: 100%;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.contextMenuCloseButton:hover {
+  text-decoration: underline;
+}
+
+/* --- 마크다운 콘텐츠 스타일 --- */
+.markdownContent {
+  text-align: left;
+  width: 100%;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.markdownContent p {
+  margin: 0 0 8px 0;
+}
+.markdownContent p:last-child {
+  margin-bottom: 0;
+}
+
+.markdownContent ol, .markdownContent ul {
+  margin: 0 0 8px 0;
+  padding-left: 20px;
+}
+
+.markdownContent code {
+  background-color: #eef2f7;
+  color: #3b82f6;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.markdownContent pre {
+  background-color: #f0f2f5;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.questionLabel {
+  font-size: 15px;
+  color: #374151;
+  font-weight: 500;
+  margin-bottom: 16px;
+  background: #f3f4f6;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+/* --- 코드 블록 복사 버튼 --- */
+.codeBlockWrapper {
+  position: relative;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f7f8fa;
+  color: #4a5568;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.codeLanguage {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.copyButton {
+  background-color: #eef2f7;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.copyButton:hover {
+  background-color: #dfe7f0;
+  border-color: #d1d8e0;
+}
+
+.codeBlockWrapper pre {
+  margin: 0;
+  background-color: #ffffff !important;
+  color: #2d3748;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.codeBlockWrapper code {
+  background-color: transparent !important;
+  padding: 0 !important;
+  color: inherit;
+}
