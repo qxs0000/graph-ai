@@ -11,11 +11,11 @@
 
 /* --- 노드 스타일 (Clean & Modern) --- */
 .customNode {
-  background: #ffffff;
-  border: 1px solid #e8eaf0;
+  background: var(--secondary-bg-color);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   box-shadow: 0 4px 15px rgba(45, 55, 72, 0.08);
-  color: #2d3748;
+  color: var(--text-color);
   padding: 18px 26px;
   min-width: 130px;
   max-width: 350px;
@@ -39,19 +39,19 @@
 }
 
 .userNode {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid var(--primary-color);
   padding-left: 24px;
 }
 
 .assistantNode {
-  border-left: 4px solid #9ca3af;
+  border-left: 4px solid var(--text-color-light);
   padding-left: 24px;
 }
 
 .modelLabel {
   display: block;
   font-size: 12px;
-  color: #2563eb;
+  color: var(--primary-color-hover);
   font-weight: 600;
   margin-top: 0;
   margin-bottom: 6px;
@@ -63,7 +63,7 @@
 .modelLabelEmpty {
   display: block;
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--text-color-light);
   font-weight: 500;
   margin-top: 0;
   margin-bottom: 6px;
@@ -93,13 +93,17 @@
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 13px;
-  color: #4a5568;
+  color: var(--text-color-dark);
   box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-  border: 1px solid #e8eaf0;
+  border: 1px solid var(--border-color);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+:global([data-theme='dark']) .parentNodeInfo {
+    background-color: rgba(45, 55, 72, 0.85);
 }
 
 .modal {
@@ -107,8 +111,8 @@
   bottom: auto;
   left: auto;
   transform: none;
-  background: #ffffff;
-  border: 1px solid #dde2e9;
+  background: var(--secondary-bg-color);
+  border: 1px solid var(--input-border-color);
   border-radius: 16px;
   padding: 10px;
   box-shadow: 0 6px 30px rgba(100, 116, 139, 0.15);
@@ -122,7 +126,7 @@
 .modalInput {
   flex-grow: 1;
   background: transparent;
-  color: #1a202c;
+  color: var(--text-color);
   border: none;
   outline: none;
   font-size: 16px;
@@ -134,7 +138,7 @@
 }
 
 .modalInput::placeholder {
-  color: #a0aec0;
+  color: var(--text-color-light);
 }
 
 .modalButtonRow {
@@ -146,9 +150,9 @@
 }
 
 .iconButton {
-  background-color: #f7f8fa;
-  color: #4a5568;
-  border: 1px solid #e2e8f0;
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color-dark);
+  border: 1px solid var(--button-secondary-border);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -160,13 +164,13 @@
   transition: all 0.2s;
 }
 .iconButton:hover {
-  background-color: #eef2f7;
-  border-color: #d1d8e0;
+  background-color: var(--button-secondary-hover-bg);
+  border-color: var(--border-color);
 }
 
 .primaryButton {
-  background: #2563eb;
-  color: white;
+  background: var(--primary-color-hover);
+  color: var(--secondary-bg-color);
   border: none;
   border-radius: 50%;
   width: 40px;
@@ -179,10 +183,10 @@
   transition: all 0.2s;
 }
 .primaryButton:hover {
-  background: #1d4ed8;
+  background: var(--primary-color);
 }
 .primaryButton:disabled {
-  background: #a3bffa;
+  background: var(--primary-color-disabled);
   cursor: not-allowed;
   transform: scale(1);
 }
@@ -190,8 +194,8 @@
 /* --- 컨텍스트 메뉴 스타일 --- */
 .contextMenu {
   position: fixed;
-  background: white;
-  border: 1.5px solid #e2e8f0;
+  background: var(--secondary-bg-color);
+  border: 1.5px solid var(--border-color);
   border-radius: 10px;
   box-shadow: 0 4px 16px rgba(45, 55, 72, 0.1);
   padding: 18px;
@@ -203,21 +207,23 @@
 }
 .contextMenuTitle {
   font-weight: 600;
-  color: #2d3748;
+  color: var(--text-color);
   margin-bottom: 10px;
 }
 .contextMenuInput {
   padding: 10px 14px;
   border-radius: 7px;
-  border: 1.5px solid #dde2e9;
+  border: 1.5px solid var(--input-border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   font-size: 15px;
   margin-bottom: 12px;
   outline: none;
   transition: border 0.2s, box-shadow 0.2s;
 }
 .contextMenuInput:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
 }
 .contextMenuButtonRow {
   display: flex;
@@ -225,8 +231,8 @@
   gap: 8px;
 }
 .contextMenuPrimaryButton {
-  background: #2563eb;
-  color: white;
+  background: var(--primary-color-hover);
+  color: var(--secondary-bg-color);
   border: none;
   border-radius: 7px;
   padding: 8px 18px;
@@ -235,13 +241,13 @@
   cursor: pointer;
 }
 .contextMenuPrimaryButton:disabled {
-  background: #a3bffa;
+  background: var(--primary-color-disabled);
   cursor: not-allowed;
 }
 .contextMenuSecondaryButton {
-  background: #f7f8fa;
-  color: #333;
-  border: 1px solid #e5e7eb;
+  background: var(--button-secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--button-secondary-border);
   border-radius: 7px;
   padding: 8px 14px;
   font-weight: 500;
@@ -249,12 +255,12 @@
   cursor: pointer;
 }
 .contextMenuSecondaryButton:hover {
-  background: #eef2f7;
+  background: var(--button-secondary-hover-bg);
 }
 
 .contextMenuSubtitle {
   font-size: 14px;
-  color: #718096;
+  color: var(--text-color-light);
   margin-top: -8px;
   margin-bottom: 16px;
 }
@@ -273,8 +279,9 @@
   gap: 8px;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background-color: #f7f8fa;
+  border: 1px solid var(--button-secondary-border);
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color);
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
@@ -282,7 +289,7 @@
 }
 
 .contextMenuButton:hover {
-  background-color: #eef2f7;
+  background-color: var(--button-secondary-hover-bg);
 }
 
 .contextMenuButton:disabled {
@@ -300,7 +307,7 @@
   padding: 8px;
   background: none;
   border: none;
-  color: #718096;
+  color: var(--text-color-light);
   font-size: 14px;
   cursor: pointer;
 }
@@ -330,15 +337,15 @@
 }
 
 .markdownContent code {
-  background-color: #eef2f7;
-  color: #3b82f6;
+  background-color: var(--button-secondary-hover-bg);
+  color: var(--primary-color);
   padding: 2px 5px;
   border-radius: 4px;
   font-size: 0.9em;
 }
 
 .markdownContent pre {
-  background-color: #f0f2f5;
+  background-color: var(--button-secondary-bg);
   padding: 12px;
   border-radius: 6px;
   overflow-x: auto;
@@ -346,10 +353,10 @@
 
 .questionLabel {
   font-size: 15px;
-  color: #374151;
+  color: var(--text-color-dark);
   font-weight: 500;
   margin-bottom: 16px;
-  background: #f3f4f6;
+  background: var(--button-secondary-bg);
   padding: 10px 16px;
   border-radius: 8px;
 }
@@ -359,7 +366,7 @@
   position: relative;
   margin-top: 1em;
   margin-bottom: 1em;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -368,24 +375,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #f7f8fa;
-  color: #4a5568;
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color-dark);
   padding: 8px 12px;
   font-size: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .codeLanguage {
   font-family: 'Fira Code', 'Courier New', monospace;
   font-weight: 500;
   text-transform: uppercase;
-  color: #2563eb;
+  color: var(--primary-color-hover);
 }
 
 .copyButton {
-  background-color: #eef2f7;
-  color: #4a5568;
-  border: 1px solid #e2e8f0;
+  background-color: var(--button-secondary-hover-bg);
+  color: var(--text-color-dark);
+  border: 1px solid var(--border-color);
   padding: 6px 10px;
   border-radius: 5px;
   cursor: pointer;
@@ -399,10 +406,15 @@
   border-color: #d1d8e0;
 }
 
+:global([data-theme='dark']) .copyButton:hover {
+    background-color: var(--button-secondary-border);
+    border-color: var(--text-color-light);
+}
+
 .codeBlockWrapper pre {
   margin: 0;
-  background-color: #ffffff !important;
-  color: #2d3748;
+  background-color: var(--secondary-bg-color) !important;
+  color: var(--text-color);
   padding: 16px;
   overflow-x: auto;
 }

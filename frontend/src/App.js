@@ -4,11 +4,19 @@ import { getConversation, createConversation, requestAIReply } from './api/conve
 import ConversationTree from './components/ConversationTree';
 import './App.css';
 
-// --- 헤더, 설정, 환영 화면 컴포넌트 (변경 없음) ---
-const AppHeader = ({ onNewTree, onSettingsClick, treeId }) => (
+const ThemeToggleButton = ({ theme, toggleTheme }) => {
+  return (
+    <button onClick={toggleTheme} className="theme-toggle-button">
+      {theme === 'light' ? '🌙' : '☀️'}
+    </button>
+  );
+};
+
+const AppHeader = ({ onNewTree, onSettingsClick, treeId, theme, toggleTheme }) => (
     <header className="app-header">
         <h1 className="app-title">Graph AI</h1>
         <div className="header-actions">
+            <ThemeToggleButton theme={theme} toggleTheme={toggleTheme} />
             <button onClick={onSettingsClick}>
                 <span role="img" aria-label="settings">⚙️</span> 설정
             </button>
@@ -74,6 +82,15 @@ function App() {
   const [model, setModel] = useState('gpt-4o');
   const [loading, setLoading] = useState(false);
   const [settingsAnchorEl, setSettingsAnchorEl] = useState(null);
+  const [theme, setTheme] = useState('light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
 
   const handleCreateGraph = async () => {
     if (!rootContent.trim() || !openaiApiKey.trim()) {
@@ -133,6 +150,8 @@ function App() {
         onNewTree={handleNewGraph}
         onSettingsClick={handleSettingsClick}
         treeId={treeId}
+        theme={theme}
+        toggleTheme={toggleTheme}
       />
       <SettingsPopover
         apiKey={openaiApiKey}

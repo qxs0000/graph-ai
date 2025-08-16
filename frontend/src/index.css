@@ -1,11 +1,49 @@
+@import url(//fonts.googleapis.com/earlyaccess/notosanskr.css);
+
+:root {
+  --bg-color: #f7f8fa;
+  --text-color: #1a202c;
+  --primary-color: #3b82f6;
+  --primary-color-hover: #2563eb;
+  --primary-color-disabled: #a3bffa;
+  --secondary-bg-color: #ffffff;
+  --border-color: #e8eaf0;
+  --input-border-color: #dde2e9;
+  --focus-ring-color: rgba(59, 130, 246, 0.2);
+  --text-color-light: #718096;
+  --text-color-dark: #4a5568;
+  --button-secondary-bg: #f7f8fa;
+  --button-secondary-hover-bg: #eef2f7;
+  --button-secondary-border: #e2e8f0;
+}
+
+html[data-theme='dark'] {
+  --bg-color: #1a202c;
+  --text-color: #e2e8f0;
+  --primary-color: #4f8dfe;
+  --primary-color-hover: #6a9eff;
+  --primary-color-disabled: #3a5f9f;
+  --secondary-bg-color: #2d3748;
+  --border-color: #4a5568;
+  --input-border-color: #4a5568;
+  --focus-ring-color: rgba(79, 141, 254, 0.3);
+  --text-color-light: #a0aec0;
+  --text-color-dark: #cbd5e0;
+  --button-secondary-bg: #4a5568;
+  --button-secondary-hover-bg: #718096;
+  --button-secondary-border: #a0aec0;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f7f8fa; /* 전체 배경색 설정 */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 code {
@@ -29,33 +67,35 @@ button {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  background-color: #3b82f6;
-  color: white;
+  background-color: var(--primary-color);
+  color: var(--secondary-bg-color);
 }
 
 button:hover {
-  background-color: #2563eb;
+  background-color: var(--primary-color-hover);
 }
 
 button:disabled {
-  background-color: #a3bffa;
+  background-color: var(--primary-color-disabled);
   cursor: not-allowed;
 }
 
 input[type="text"],
 input[type="password"],
 select {
-  border: 1px solid #dde2e9;
+  border: 1px solid var(--input-border-color);
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 15px;
   outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
+  transition: border 0.2s, box-shadow 0.2s, background-color 0.3s, color 0.3s;
 }
 
 input[type="text"]:focus,
 input[type="password"]:focus,
 select:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
 }
